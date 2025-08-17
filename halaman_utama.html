@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tag dasar untuk pengaturan karakter dan responsif -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persewaan Kamera</title>
+    <style>
+        /* Gaya untuk elemen body */
+        body {
+            font-family: 'Segoe UI', sans-serif; /* Mengatur font dasar */
+            background-color: #f0f2f5; /* Warna latar belakang */
+            margin: 0; /* Menghapus margin default */
+            padding: 0; /* Menghapus padding default */
+            color: #333; /* Warna teks */
+        }
+
+        /* Gaya untuk elemen nav */
+        nav {
+            background-color: #2c3e50; /* Warna latar belakang nav */
+            color: white; /* Warna teks */
+            padding: 15px 30px; /* Padding di dalam nav */
+            display: flex; /* Menggunakan flexbox untuk tata letak */
+            justify-content: space-between; /* Menyebar elemen nav */
+            align-items: center; /* Menyelaraskan item secara vertikal */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Bayangan untuk nav */
+        }
+
+        /* Gaya untuk elemen h1 di dalam nav */
+        nav h1 {
+            margin: 0; /* Menghapus margin default */
+            font-size: 24px; /* Ukuran font */
+            font-weight: 600; /* Ketebalan font */
+        }
+
+        /* Gaya untuk daftar menu di dalam nav */
+        nav .menu {
+            display: flex; /* Menggunakan flexbox untuk daftar menu */
+            list-style: none; /* Menghapus gaya default daftar */
+            gap: 20px; /* Jarak antar item menu */
+            align-items: center; /* Menyelaraskan item secara vertikal */
+            margin: 0; /* Menghapus margin default */
+            padding: 0; /* Menghapus padding default */
+        }
+
+        /* Gaya untuk tautan di dalam menu */
+        nav .menu li a {
+            color: white; /* Warna teks tautan */
+            text-decoration: none; /* Menghapus garis bawah tautan */
+            padding: 8px 15px; /* Padding di dalam tautan */
+            border-radius: 6px; /* Membulatkan sudut tautan */
+            transition: all 0.3s ease; /* Transisi halus saat hover */
+        }
+
+        /* Gaya saat tautan di-hover */
+        nav .menu li a:hover {
+            background-color: rgba(255,255,255,0.1); /* Warna latar saat hover */
+        }
+
+        /* Gaya untuk input teks di dalam menu */
+        nav .menu li input[type="text"] {
+            padding: 8px 15px; /* Padding di dalam input */
+            border: none; /* Menghapus border */
+            border-radius: 6px; /* Membulatkan sudut input */
+            width: 200px; /* Lebar input */
+            font-size: 14px; /* Ukuran font */
+            background-color: rgba(255,255,255,0.9); /* Warna latar input */
+        }
+
+        /* Gaya untuk tombol submit di dalam menu */
+        nav .menu li input[type="submit"] {
+            background-color: #2c3e50; /* Warna latar tombol */
+            color: white; /* Warna teks tombol */
+            border: none; /* Menghapus border */
+            padding: 8px 20px; /* Padding di dalam tombol */
+            border-radius: 6px; /* Membulatkan sudut tombol */
+            cursor: pointer; /* Menampilkan pointer saat hover */
+            transition: background-color 0.3s ease; /* Transisi halus saat hover */
+        }
+
+        /* Gaya saat tombol di-hover */
+        nav .menu li input[type="submit"]:hover {
+            background-color: #34495e; /* Warna latar saat hover */
+        }
+
+        /* Gaya untuk kontainer utama */
+        .container {
+            max-width: 1200px; /* Lebar maksimum kontainer */
+            margin: 30px auto; /* Margin atas-bawah 30px, kiri-kanan auto */
+            padding: 0 20px; /* Padding kiri-kanan 20px */
+        }
+
+        /* Gaya untuk grid kamera */
+        .camera-grid {
+            display: grid; /* Menggunakan grid untuk tata letak */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Kolom grid dengan lebar minimal 280px */
+            gap: 25px; /* Jarak antar item grid */
+            padding-top: 20px; /* Padding atas 20px */
+        }
+
+        /* Gaya untuk item kamera */
+        .camera-item {
+            background-color: white; /* Warna latar belakang item */
+            border-radius: 12px; /* Membulatkan sudut item */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Bayangan item */
+            text-align: center; /* Penempatan teks di tengah */
+            padding: 20px; /* Padding di dalam item */
+            transition: transform 0.3s ease; /* Transisi halus saat hover */
+        }
+
+        /* Gaya saat item di-hover */
+        .camera-item:hover {
+            transform: translateY(-5px); /* Mengangkat item ke atas saat hover */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* Menambah bayangan saat hover */
+        }
+
+        /* Gaya untuk gambar di dalam item kamera */
+        .camera-item img {
+            max-width: 100%; /* Lebar maksimal gambar 100% */
+            height: 220px; /* Tinggi gambar 220px */
+            object-fit: contain; /* Mempertahankan proporsi gambar */
+            border-radius: 8px; /* Membulatkan sudut gambar */
+            margin-bottom: 15px; /* Margin bawah 15px */
+        }
+
+        /* Gaya untuk nama kamera */
+        .camera-name {
+            font-size: 20px; /* Ukuran font */
+            font-weight: 600; /* Ketebalan font */
+            margin: 15px 0; /* Margin atas-bawah 15px */
+            color: #2c3e50; /* Warna teks */
+        }
+
+        /* Gaya untuk harga kamera */
+        .camera-price {
+            color: #2c3e50; /* Warna teks */
+            font-weight: 600; /* Ketebalan font */
+            font-size: 18px; /* Ukuran font */
+            margin: 10px 0; /* Margin atas-bawah 10px */
+        }
+
+        /* Gaya untuk tautan di dalam item kamera */
+        .camera-item a {
+            display: inline-block; /* Menjadikan tautan sebagai blok inline */
+            background-color: #2c3e50; /* Warna latar tautan */
+            color: white; /* Warna teks tautan */
+            text-decoration: none; /* Menghapus garis bawah tautan */
+            padding: 8px 20px; /* Padding di dalam tautan */
+            border-radius: 6px; /* Membulatkan sudut tautan */
+            margin-top: 10px; /* Margin atas 10px */
+            transition: background-color 0.3s ease; /* Transisi halus saat hover */
+        }
+
+        /* Gaya saat tautan di-hover */
+        .camera-item a:hover {
+            background-color: #34495e; /* Warna latar saat hover */
+        }
+    </style>
+</head>
+<body>
+    <!-- Elemen nav sebagai navigasi utama -->
+    <nav>
+        <h1>Persewaan Kamera</h1> <!-- Judul situs -->
+        <ul class="menu">
+            <li><a href="index.php">Halaman Utama</a></li> <!-- Tautan ke halaman utama -->
+            <li><a href="contact.php">Kontak</a></li> <!-- Tautan ke halaman kontak -->
+            <li>
+                <form action="index.php" method="get"> <!-- Form untuk pencarian kamera -->
+                    <input type="text" name="search" placeholder="Cari kamera" value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>"> <!-- Input teks untuk pencarian -->
+                    <input type="submit" value="Cari"> <!-- Tombol submit untuk pencarian -->
+                </form>
+            </li>
+            <li>
+                <select onchange="location.href = this.value;"> <!-- Dropdown untuk memilih kategori -->
+                    <option value="index.php">Semua Kategori</option> <!-- Opsi untuk semua kategori -->
+                    <?php if (mysqli_num_rows($categories) > 0): ?> <!-- Mengecek apakah ada kategori -->
+                        <?php while ($category = mysqli_fetch_assoc($categories)): ?> <!-- Loop melalui kategori -->
+                            <option value="index.php?category=<?php echo $category['id']; ?>" 
+                                <?php echo ($category_filter == $category['id'] ? 'selected' : ''); ?>> <!-- Opsi kategori dengan kondisi selected -->
+                                <?php echo htmlspecialchars($category['nama']); ?> <!-- Nama kategori -->
+                            </option>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </select>
+            </li>
+            <li><a href="admin.php">Admin Panel</a></li> <!-- Tautan ke panel admin -->
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="camera-grid">
+            <?php if (mysqli_num_rows($result) > 0): ?> <!-- Mengecek apakah ada hasil dari pencarian atau filter -->
+                <?php while ($row = mysqli_fetch_assoc($result)): ?> <!-- Loop melalui hasil -->
+                    <div class="camera-item">
+                        <?php if (checkImageExists($row['gambar'])): ?> <!-- Mengecek apakah gambar kamera ada -->
+                            <img src="assets/<?php echo htmlspecialchars($row['gambar']); ?>" 
+                                 alt="<?php echo htmlspecialchars($row['nama']); ?>"> <!-- Menampilkan gambar kamera -->
+                        <?php else: ?>
+                            <img src="assets/default.jpg" alt="Default Image"> <!-- Menampilkan gambar default jika gambar kamera tidak ada -->
+                        <?php endif; ?>
+                        <h3 class="camera-name"><?php echo htmlspecialchars($row['nama']); ?></h3> <!-- Nama kamera -->
+                        <p class="camera-price">Rp <?php echo number_format($row['harga_sewa'], 0, ',', '.'); ?>/hari</p> <!-- Harga sewa kamera per hari -->
+                        <a href="detail.php?id=<?php echo $row['id']; ?>">Lihat Detail</a> <!-- Tautan untuk melihat detail kamera -->
+                    </div>
+                <?php endwhile; ?>
+            <?php else: ?>
+                <p>Tidak ada kamera untuk kategori ini.</p> <!-- Pesan jika tidak ada hasil -->
+            <?php endif; ?>
+        </div>
+    </div>
+</body>
+</html>
